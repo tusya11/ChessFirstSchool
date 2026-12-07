@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Drawer } from "antd";
 import { useMediaQuery } from "@mui/material";
-import { common_prices } from "../NewPricePage/consts";
+import { holiday_prices } from "../NewPricePage/consts";
 
 import NewPayment from "../../components/NewPayment/NewPayment";
 import "./HolidaysWithGrandmasters.scss";
@@ -11,6 +11,7 @@ const CalendarIcon = () => (
     📅
   </span>
 );
+
 const RubleIcon = () => (
   <span className="icon" aria-hidden="true">
     ₽
@@ -19,6 +20,7 @@ const RubleIcon = () => (
 
 const HolidaysWithGrandmasters = () => {
   const isXS = useMediaQuery("(max-width: 700px)");
+
   const [isOpenDrawer, setIsOpenDrawer] = useState(false);
   const [tarif, setTarif] = useState({ id: 1 });
 
@@ -26,44 +28,21 @@ const HolidaysWithGrandmasters = () => {
     () => [
       {
         id: 1,
-        title: "Одна запись",
-        description: "Доступ к записи одной лекции",
+        title: "Видеозапись",
+        description:
+          "Изучайте материал в удобное время и возвращайтесь к ключевым моментам лекции.",
         descriptionNumber: 1,
-        price: "890",
-        price_rub: 890,
+        price: "1 000",
+        price_rub: 1000,
       },
       {
         id: 2,
-        title: "Одна лекция",
-        description: "Live-участие + запись этой лекции",
+        title: "Онлайн-лекция",
+        description:
+          "Участие в лекции Елены Томиловой в прямом эфире 12 декабря.",
         descriptionNumber: 2,
-        price: "1 090",
-        price_rub: 1090,
-      },
-      {
-        id: 3,
-        title: "Две записи",
-        description: "Доступ к записям обеих лекций",
-        descriptionNumber: 3,
-        price: "1 590",
-        price_rub: 1590,
-      },
-      {
-        id: 4,
-        title: "Две лекции",
-        description: "Live-участие в обеих лекциях + записи обеих лекций",
-        descriptionNumber: 4,
-        price: "1 890",
-        price_rub: 1890,
-      },
-      {
-        id: 5,
-        title: "Всё включено",
-        description: "Обе live-лекции + обе записи + бонусная запись от МГ",
-        descriptionNumber: 5,
-        price: "2 490",
-        price_rub: 2490,
-        recommended: true,
+        price: "1 200",
+        price_rub: 1200,
       },
     ],
     [],
@@ -73,29 +52,50 @@ const HolidaysWithGrandmasters = () => {
     () => [
       {
         id: 1,
-        date: "18 октября",
-        title: "«Сколько слабостей у соперника?»",
-        speaker: "Ярослав Призант",
-        time: "12:00 по МСК",
-        rank: "Международный мастер",
-        rating: "Рейтинг ФИДЕ до 2553",
-        bio: "Лауреат премии «Лучший детский тренер России» (2014, 2015). Тренер самого молодого гроссмейстера России Ивана Землянского, чемпионов мира и Европы Ильи Маковеева и Алины Бивол.",
+        date: "12 декабря",
+        title:
+          "«Типовые идеи и их реализация для атаки при разносторонних рокировках»",
+        speaker: "Елена Томилова",
+        time: "12:00 по московскому времени",
+        description:
+          "Позиции с разносторонними рокировками — одни из самых динамичных в шахматах. Когда короли находятся на противоположных флангах, каждый темп имеет значение, а правильный выбор плана может определить исход партии.",
+        details:
+          "Лекция поможет лучше понять принципы атакующей игры, научиться оценивать перспективы наступления и находить эффективные решения в острых позициях.",
         color: "#464bff",
-      },
-      {
-        id: 2,
-        date: "21 октября",
-        title: "По итогам Суперфинала ЧР",
-        speaker: "Дмитрий Кряквин",
-        time: "19:00 по МСК",
-        rank: "Гроссмейстер",
-        rating: "Рейтинг 2600+",
-        bio: "Серебряный призёр Кубка Петра Великого (2025), участник Высшей лиги чемпионата России.",
-        color: "#0f766e",
       },
     ],
     [],
   );
+
+  const lectureTopics = [
+    {
+      id: 1,
+      icon: "⚔️",
+      title: "План атаки",
+      description:
+        "Оценка позиции и выбор направления атаки на короля соперника.",
+    },
+    {
+      id: 2,
+      icon: "♟️",
+      title: "Пешечный штурм",
+      description:
+        "Продвижение пешек, вскрытие линий и создание слабостей в позиции соперника.",
+    },
+    {
+      id: 3,
+      icon: "⚡",
+      title: "Инициатива и темп",
+      description: "Как опередить соперника в атаке и не потерять инициативу.",
+    },
+    {
+      id: 4,
+      icon: "🎯",
+      title: "Реализация атаки",
+      description:
+        "Координация фигур, тактические возможности и переход от идеи к конкретным ходам.",
+    },
+  ];
 
   const handleChooseVariant = (option) => {
     setTarif({
@@ -103,50 +103,53 @@ const HolidaysWithGrandmasters = () => {
       title: option.title,
       price: option.price_rub,
     });
+
     setIsOpenDrawer(true);
   };
 
   return (
     <>
       <div className="holidays-page-modern">
+        {/* Первый экран */}
         <header className="hero-section">
           <div className="hero-content">
             <div className="title-container">
               <h1 className="main-title">
-                Два вечера с{" "}
-                <span className="title-highlight">шахматной элитой</span>
+                Шахматная лекция с{" "}
+                <span className="title-highlight">Еленой Томиловой</span>
               </h1>
+
               <p className="hero-subtitle">
-                Для тех, кто хочет не просто играть, а понимать игру на глубоком
-                уровне.
+                Типовые идеи и их реализация для атаки при разносторонних
+                рокировках.
               </p>
             </div>
 
             <div className="hero-stats">
-              {lectures.map((lecture, index) => (
+              {lectures.map((lecture) => (
                 <div className="hero-stat-group" key={lecture.id}>
-                  {index > 0 && <div className="stat-divider" />}
                   <div className="stat-item">
                     <div className="stat-number">{lecture.date}</div>
+
                     <div className="stat-label">{lecture.time}</div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-
-          <div className="hero-background" aria-hidden="true">
-            <div className="bg-element bg-1" />
-            <div className="bg-element bg-2" />
-            <div className="bg-element bg-3" />
-          </div>
         </header>
 
+        {/* О лекции */}
         <section className="section-header">
-          <h2>Две встречи — два глубоких разбора</h2>
-          <p>Познакомьтесь с лекторами и выберите формат участия.</p>
+          <h2>Искусство шахматной атаки</h2>
+
+          <p>
+            Как построить эффективную атаку, захватить инициативу и опередить
+            соперника при разносторонних рокировках?
+          </p>
         </section>
 
+        {/* Карточка лектора */}
         <section className="grandmasters-grid">
           {lectures.map((lecture) => (
             <article
@@ -161,7 +164,9 @@ const HolidaysWithGrandmasters = () => {
                   <div className="gm-avatar-container">
                     <div
                       className="gm-avatar"
-                      style={{ backgroundColor: lecture.color }}
+                      style={{
+                        backgroundColor: lecture.color,
+                      }}
                       aria-hidden="true"
                     >
                       <span className="avatar-initials">
@@ -172,78 +177,95 @@ const HolidaysWithGrandmasters = () => {
                       </span>
                     </div>
                   </div>
+
                   <div className="gm-info">
                     <h3 className="gm-name">{lecture.speaker}</h3>
-                    <p className="gm-title">{lecture.rank}</p>
+
                     <div className="gm-meta">
                       <div className="gm-meta-item lecture-count">
                         <CalendarIcon />
                         <span>{lecture.date}</span>
                       </div>
                     </div>
+
+                    <p className="gm-title">{lecture.time}</p>
                   </div>
                 </div>
               </div>
 
               <div className="card-body-modern">
                 <h4 className="lecture-main-title">{lecture.title}</h4>
-                <p className="gm-description-modern">{lecture.rating}</p>
-                <div className="teaching-style">
-                  <h4>Кто это</h4>
-                  <p>{lecture.bio}</p>
-                </div>
-              </div>
 
-              <div className="card-decoration-modern">
-                <div
-                  className="decoration-line"
-                  style={{ backgroundColor: lecture.color }}
-                />
+                <p className="gm-description-modern">{lecture.description}</p>
+
+                <div className="teaching-style">
+                  <h4>Практическая польза</h4>
+
+                  <p>{lecture.details}</p>
+                </div>
               </div>
             </article>
           ))}
         </section>
 
+        {/* Ключевые темы */}
+        <section className="program-details">
+          <div className="section-header">
+            <h2>Ключевые идеи атакующей игры</h2>
+
+            <p>От оценки позиции до практической реализации атаки.</p>
+          </div>
+
+          <div className="details-grid">
+            {lectureTopics.map((topic) => (
+              <article className="detail-card" key={topic.id}>
+                <div className="detail-icon" aria-hidden="true">
+                  {topic.icon}
+                </div>
+
+                <h3>{topic.title}</h3>
+
+                <p>{topic.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Тарифы */}
         <section className="pricing-section">
           <div className="section-header">
             <h2>Выберите формат участия</h2>
+
             <p>
-              Можно присоединиться к одной лекции или получить доступ ко всей
-              программе.
+              Присоединяйтесь к прямому эфиру или изучайте материал в записи.
             </p>
           </div>
 
           <div className="pricing-cards">
-            {pricingOptions.map((option, index) => (
-              <article
-                key={option.id}
-                className={`pricing-card ${option.recommended ? "recommended" : ""}`}
-                style={{ "--delay": `${index * 60}ms` }}
-              >
-                {option.recommended && (
-                  <div className="recommended-badge">
-                    <span aria-hidden="true">★</span> Лучший выбор
-                  </div>
-                )}
-
+            {pricingOptions.map((option) => (
+              <article key={option.id} className="pricing-card">
                 <div className="pricing-card-header">
                   <h3 className="pricing-title">{option.title}</h3>
+
                   <p className="pricing-description">{option.description}</p>
                 </div>
 
                 <div className="pricing-card-body">
                   <div className="current-price-block">
                     <span className="price-value">
-                      {option.price_rub}
+                      {option.price}
                       <RubleIcon />
                     </span>
                   </div>
 
                   <button
+                    type="button"
                     className="pricing-button"
                     onClick={() => handleChooseVariant(option)}
                   >
-                    Выбрать
+                    {option.id === 1
+                      ? "Купить видеозапись"
+                      : "Записаться на лекцию"}
                   </button>
                 </div>
               </article>
@@ -251,50 +273,26 @@ const HolidaysWithGrandmasters = () => {
           </div>
         </section>
 
+        {/* Финальный призыв к действию */}
         <section className="program-details">
-          <div className="section-header">
-            <h2>Два вечера для глубокого понимания шахмат</h2>
-            <p>
-              Выберите удобный формат: live-участие, записи или полный комплект.
-            </p>
-          </div>
-
-          <div className="details-grid">
-            <article className="detail-card">
-              <div className="detail-icon">♟️</div>
-              <h3>18 октября</h3>
-              <p>Ярослав Призант: «Сколько слабостей у соперника?»</p>
-            </article>
-            <article className="detail-card">
-              <div className="detail-icon">♟️</div>
-              <h3>21 октября</h3>
-              <p>Дмитрий Кряквин: лекция по итогам Суперфинала ЧР.</p>
-            </article>
-            <article className="detail-card">
-              <div className="detail-icon">📹</div>
-              <h3>Записи лекций</h3>
-              <p>Выберите одну запись или получите доступ к обеим лекциям.</p>
-            </article>
-            <article className="detail-card">
-              <div className="detail-icon">⭐</div>
-              <h3>Всё включено</h3>
-              <p>Обе live-лекции, обе записи и бонусная запись от МГ.</p>
-            </article>
-          </div>
-
           <div className="final-cta">
             <div className="cta-content">
-              <h3>Погрузитесь в шахматы глубже</h3>
+              <h3>Развивайте своё атакующее мышление</h3>
+
               <p>
-                Выберите подходящий пакет участия и присоединяйтесь к лекциям.
+                Присоединяйтесь к лекции Елены Томиловой 12 декабря в 12:00 по
+                московскому времени.
               </p>
+
               <button
+                type="button"
                 className="cta-button-modern"
-                onClick={() => handleChooseVariant(pricingOptions[4])}
+                onClick={() => handleChooseVariant(pricingOptions[1])}
               >
-                Выбрать «Всё включено»
+                Записаться на онлайн-лекцию
               </button>
             </div>
+
             <div className="cta-decoration">
               <span className="chess-icon">♞</span>
             </div>
@@ -308,11 +306,15 @@ const HolidaysWithGrandmasters = () => {
         onClose={() => setIsOpenDrawer(false)}
         open={isOpenDrawer}
         styles={{
-          header: { display: "flex", marginLeft: "auto", border: "none" },
+          header: {
+            display: "flex",
+            marginLeft: "auto",
+            border: "none",
+          },
         }}
         className="new-price-page__drawer"
       >
-        <NewPayment payment={common_prices} tarif={tarif} />
+        <NewPayment payment={holiday_prices} tarif={tarif} />
       </Drawer>
     </>
   );

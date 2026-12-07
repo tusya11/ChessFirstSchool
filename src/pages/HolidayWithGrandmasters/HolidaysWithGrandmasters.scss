@@ -1,826 +1,615 @@
-$primary-bg: #f9fafb;
-$card-bg: #ffffff;
+$primary-bg: #f8f9fc;
+$card-bg: #fff;
 $text-primary: #111827;
-$text-secondary: #6b7280;
-$text-tertiary: #9ca3af;
+$text-secondary: #647084;
+
 $main-color: #464bff;
-$main-color-dark: #3a3fe0;
-$border-color: #e5e7eb;
+$main-color-dark: #3539db;
+$main-color-light: #eef0ff;
+$border-color: #e5e7ef;
 
-$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-$shadow-md:
-  0 4px 6px -1px rgba(0, 0, 0, 0.08),
-  0 2px 4px -1px rgba(0, 0, 0, 0.04);
-$shadow-lg:
-  0 10px 25px -5px rgba(0, 0, 0, 0.08),
-  0 10px 10px -5px rgba(0, 0, 0, 0.03);
-
-$radius-sm: 8px;
+$shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
 $radius-md: 12px;
-$radius-lg: 16px;
+$radius-lg: 20px;
 $radius-xl: 24px;
 
-// ============================================
-// АНИМАЦИИ (объединены и переиспользуются)
-// ============================================
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+$mobile: 640px;
+$tablet: 960px;
+
+@mixin container($width: 1160px) {
+  width: 100%;
+  max-width: $width;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 32px);
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-// ============================================
-// ОБЩИЕ УТИЛИТЫ
-// ============================================
-.icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-// ============================================
-// КОРНЕВОЙ КОНТЕЙНЕР
-// ============================================
 .holidays-page-modern {
+  --section-spacing: clamp(40px, 6vw, 72px);
+  --card-padding: clamp(20px, 4vw, 32px);
+
+  min-height: 100vh;
+  padding-bottom: var(--section-spacing);
+  background: $primary-bg;
+  color: $text-primary;
   font-family:
     "Inter",
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  background-color: $primary-bg;
-  color: $text-primary;
-  min-height: 100vh;
   line-height: 1.6;
-  animation: fadeInUp 0.6s ease-out;
 
-  * {
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
 
-  // Заголовки секций (универсальный блок)
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+
+  p {
+    color: $text-secondary;
+  }
+
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  // Общие стили секций
+
+  .section-header,
+  .grandmasters-grid,
+  .program-details,
+  .pricing-section {
+    @include container;
+  }
+
+  .grandmasters-grid,
+  .pricing-section {
+    max-width: 860px;
+  }
+
+  .hero-section,
+  .grandmasters-grid,
+  .program-details,
+  .pricing-section {
+    margin-bottom: var(--section-spacing);
+  }
+
+  .program-details:last-child {
+    margin-bottom: 0;
+  }
+
   .section-header {
-    max-width: 1200px;
-    margin: 0 auto 48px;
-    padding: 0 24px;
+    margin-bottom: clamp(24px, 4vw, 36px);
     text-align: center;
 
     h2 {
-      font-size: 2.25rem;
+      margin-bottom: 10px;
+      font-size: clamp(1.5rem, 3vw, 2.125rem);
       font-weight: 700;
-      margin-bottom: 12px;
-
-      @media (max-width: 768px) {
-        font-size: 1.75rem;
-      }
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
     }
 
     p {
-      color: $text-secondary;
-      font-size: 1.125rem;
-      max-width: 600px;
-      margin: 0 auto;
+      max-width: 640px;
+      margin-inline: auto;
+      font-size: clamp(0.9375rem, 2vw, 1.0625rem);
     }
   }
 
-  // ============================================
-  // HERO
-  // ============================================
+  .program-details,
+  .pricing-section {
+    > .section-header {
+      padding-inline: 0;
+    }
+  }
+
+  // Общие стили карточек
+
+  .gm-card,
+  .detail-card,
+  .pricing-card {
+    min-width: 0;
+    background: $card-bg;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    box-shadow: $shadow;
+  }
+
+  // Общие стили кнопок
+
+  .pricing-button,
+  .cta-button-modern {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 14px 22px;
+    border: none;
+    border-radius: $radius-md;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:focus-visible {
+      outline: 3px solid rgba($main-color, 0.45);
+      outline-offset: 3px;
+    }
+  }
+
+  // Hero
+
   .hero-section {
-    position: relative;
-    padding: 80px 20px 60px;
-    overflow: hidden;
+    padding: clamp(40px, 8vw, 88px) 0 clamp(36px, 6vw, 64px);
+    text-align: center;
+    background:
+      radial-gradient(
+        circle at 90% 10%,
+        rgba($main-color, 0.09),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at 10% 90%,
+        rgba($main-color, 0.06),
+        transparent 30%
+      ),
+      linear-gradient(145deg, #fff, #eef0ff);
+    border-bottom: 1px solid rgba($main-color, 0.08);
 
     .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
-      margin: 0 auto;
-      text-align: center;
+      @include container(960px);
     }
 
     .title-container {
-      margin-bottom: 48px;
+      margin-bottom: clamp(24px, 4vw, 40px);
+    }
 
-      .main-title {
-        font-size: clamp(2rem, 5vw, 3.5rem);
-        font-weight: 800;
-        line-height: 1.1;
-        margin-bottom: 16px;
-        letter-spacing: -0.025em;
+    .main-title {
+      margin-bottom: 16px;
+      font-size: clamp(1.75rem, 5vw, 3.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
 
-        .title-highlight {
-          color: $main-color;
-          position: relative;
-          display: inline-block;
+    .title-highlight {
+      display: block;
+      color: $main-color;
+    }
 
-          &::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 8px;
-            background: linear-gradient(90deg, #2563eb, #3b82f6);
-            opacity: 0.2;
-            border-radius: 4px;
-          }
-        }
-      }
-
-      .hero-subtitle {
-        font-size: 1.25rem;
-        color: $text-secondary;
-        max-width: 720px;
-        margin: 0 auto;
-        line-height: 1.7;
-      }
+    .hero-subtitle {
+      max-width: 680px;
+      margin-inline: auto;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      text-wrap: pretty;
     }
 
     .hero-stats {
       display: flex;
       justify-content: center;
-      align-items: center;
-      gap: 32px;
-      flex-wrap: wrap;
-
-      .hero-stat-group {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-      }
-
-      .stat-item {
-        text-align: center;
-
-        .stat-number {
-          font-size: 2rem;
-          font-weight: 800;
-          color: $main-color;
-          margin-bottom: 4px;
-        }
-
-        .stat-label {
-          font-size: 0.875rem;
-          color: $text-secondary;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-        }
-      }
-
-      .stat-divider {
-        width: 1px;
-        height: 40px;
-        background-color: $border-color;
-      }
     }
 
-    .hero-background {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      overflow: hidden;
-
-      .bg-element {
-        position: absolute;
-        border-radius: 50%;
-        opacity: 0.1;
-        will-change: transform;
-
-        &.bg-1 {
-          width: 300px;
-          height: 300px;
-          background: linear-gradient(135deg, #2563eb, #7c3aed);
-          top: -150px;
-          right: -100px;
-          animation: float 6s ease-in-out infinite;
-        }
-
-        &.bg-2 {
-          width: 200px;
-          height: 200px;
-          background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-          bottom: -50px;
-          left: 10%;
-          animation: float 7s ease-in-out infinite reverse;
-        }
-
-        &.bg-3 {
-          width: 150px;
-          height: 150px;
-          background: linear-gradient(135deg, #60a5fa, #a78bfa);
-          top: 30%;
-          left: -50px;
-          animation: float 5s ease-in-out infinite;
-        }
-      }
+    .hero-stat-group {
+      max-width: 100%;
     }
 
-    @media (max-width: 768px) {
-      padding: 48px 16px 40px;
+    .stat-item {
+      padding: 16px clamp(20px, 5vw, 40px);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba($main-color, 0.12);
+      border-radius: $radius-lg;
+      box-shadow: $shadow;
+    }
 
-      .hero-stat-group {
-        gap: 16px;
-      }
+    .stat-number {
+      margin-bottom: 4px;
+      color: $main-color;
+      font-size: clamp(1.75rem, 4vw, 2.375rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: $text-secondary;
+      font-size: 0.875rem;
     }
   }
 
-  // ============================================
-  // КАРТОЧКИ ЛЕКТОРОВ
-  // ============================================
-  .grandmasters-grid {
-    max-width: 1200px;
-    margin: 0 auto 80px;
-    padding: 0 24px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
-    gap: 32px;
+  // Карточка лектора
 
-    @media (max-width: 1100px) {
-      grid-template-columns: 1fr;
-    }
+  .gm-card {
+    --card-color: #{$main-color};
 
-    @media (max-width: 640px) {
-      gap: 24px;
-      padding: 0 16px;
-    }
-
-    .gm-card {
-      background-color: $card-bg;
-      border-radius: $radius-xl;
-      overflow: hidden;
-      box-shadow: $shadow-md;
-      transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease;
-      animation: fadeInUp 0.5s ease-out backwards;
-
-      &:hover {
-        transform: translateY(-4px);
-        box-shadow: $shadow-lg;
-      }
-
-      .card-header-modern {
-        padding: 32px 32px 0;
-
-        .gm-header-content {
-          display: flex;
-          align-items: center;
-          gap: 24px;
-          margin-bottom: 20px;
-
-          @media (max-width: 640px) {
-            flex-direction: column;
-            text-align: center;
-            gap: 16px;
-          }
-
-          .gm-avatar-container {
-            flex-shrink: 0;
-
-            .gm-avatar {
-              width: 100px;
-              height: 100px;
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              border: 4px solid #fff;
-              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-              transition: transform 0.3s ease;
-
-              &:hover {
-                transform: scale(1.05);
-              }
-
-              .avatar-initials {
-                font-size: 2.25rem;
-                font-weight: 800;
-                color: #fff;
-              }
-            }
-          }
-
-          .gm-info {
-            flex: 1;
-            min-width: 0;
-
-            .gm-name {
-              font-size: 1.5rem;
-              font-weight: 700;
-              margin: 0 0 4px;
-            }
-
-            .gm-title {
-              color: $text-secondary;
-              margin: 0 0 8px;
-              font-size: 1rem;
-            }
-
-            .gm-meta {
-              display: flex;
-              gap: 20px;
-
-              @media (max-width: 640px) {
-                justify-content: center;
-              }
-
-              .gm-meta-item {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                font-size: 0.875rem;
-
-                &.lecture-count {
-                  color: var(--card-color);
-                  font-weight: 600;
-                }
-              }
-            }
-          }
-        }
-      }
-
-      .card-body-modern {
-        padding: 0 32px 32px;
-
-        .lecture-main-title {
-          margin: 0 0 12px;
-          color: var(--card-color);
-          font-size: 1.25rem;
-          line-height: 1.4;
-        }
-
-        .gm-description-modern {
-          color: $text-secondary;
-          margin-bottom: 24px;
-          line-height: 1.7;
-          font-size: 1rem;
-        }
-
-        .teaching-style {
-          h4 {
-            font-size: 1.125rem;
-            font-weight: 700;
-            margin: 0 0 8px;
-            color: var(--card-color);
-          }
-
-          p {
-            color: $text-secondary;
-            font-size: 0.95rem;
-            margin: 0;
-          }
-        }
-      }
-
-      .card-decoration-modern {
-        padding: 0 32px 20px;
-
-        .decoration-line {
-          height: 4px;
-          width: 100%;
-          border-radius: 2px;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .card-header-modern,
-        .card-body-modern,
-        .card-decoration-modern {
-          padding-left: 20px;
-          padding-right: 20px;
-        }
-      }
-    }
-  }
-
-  // ============================================
-  // PRICING — flex-wrap раскладка
-  // ============================================
-  .pricing-section {
-    max-width: 1200px;
-    margin: 0 auto 80px;
-    padding: 0 24px;
-
-    .pricing-cards {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center; // центрируем неполный последний ряд
-      align-items: stretch; // все карточки в ряду одной высоты
-      gap: 20px;
-
-      // На широких экранах — 3 карточки в ряд (остальные переносятся)
-      // На средних — 2
-      // На мобильных — 1
-      @media (max-width: 768px) {
-        gap: 16px;
-      }
-
-      .pricing-card {
-        // === РАЗМЕРЫ ===
-        // Комфортная ширина карточки: 260–320px
-        // flex-grow: 0 — карточки не растягиваются на всю строку
-        // flex-basis: 260px — базовая ширина, от которой считаем wrap
-        flex: 0 1 260px;
-        max-width: 320px; // не даём карточке растянуться слишком широко
-
-        // На планшете — 2 в ряд, чуть шире
-        @media (max-width: 1024px) {
-          flex-basis: 300px;
-        }
-
-        // На мобильном — на всю ширину
-        @media (max-width: 640px) {
-          flex: 1 1 100%;
-          max-width: 100%;
-        }
-
-        // === БАЗОВЫЙ ЛЭЙАУТ ===
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        background: $card-bg;
-        border-radius: $radius-xl;
-        overflow: hidden;
-        box-shadow: $shadow-md;
-        border: 2px solid transparent;
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease,
-          border-color 0.3s ease;
-
-        animation: fadeInUp 0.5s ease-out backwards;
-        animation-delay: var(--delay, 0ms);
-
-        &:hover {
-          transform: translateY(-6px);
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        // === РЕКОМЕНДУЕМЫЙ ===
-        &.recommended {
-          border-color: $main-color;
-          box-shadow:
-            0 0 0 4px rgba(70, 75, 255, 0.08),
-            $shadow-md;
-
-          &:hover {
-            box-shadow:
-              0 0 0 4px rgba(70, 75, 255, 0.12),
-              0 20px 40px rgba(70, 75, 255, 0.15);
-          }
-
-          .recommended-badge {
-            position: absolute;
-            top: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: linear-gradient(135deg, $main-color, #6c70ff);
-            color: #fff;
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-            white-space: nowrap;
-            z-index: 2;
-            box-shadow: 0 4px 12px rgba(70, 75, 255, 0.35);
-            animation: pulse 3s ease-in-out infinite;
-          }
-
-          .pricing-card-header {
-            padding-top: 44px;
-          }
-        }
-
-        // === HEADER ===
-        .pricing-card-header {
-          padding: 24px 20px 20px;
-          background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
-          border-bottom: 1px solid $border-color;
-          text-align: center;
-          // фиксируем min-height, чтобы цены во всех карточках были на одной линии
-          min-height: 120px;
-          display: flex;
-          flex-direction: column;
-          justify-content: flex-start;
-
-          .pricing-title {
-            font-size: 1.125rem;
-            font-weight: 700;
-            margin: 0 0 8px;
-            color: $text-primary;
-            line-height: 1.3;
-          }
-
-          .pricing-description {
-            font-size: 0.8125rem;
-            color: $text-secondary;
-            margin: 0;
-            line-height: 1.45;
-          }
-        }
-
-        // === BODY ===
-        .pricing-card-body {
-          padding: 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          flex: 1; // растягиваем, чтобы кнопка была внизу
-          justify-content: space-between;
-
-          .current-price-block {
-            text-align: center;
-            padding: 8px 0;
-
-            .price-value {
-              display: inline-flex;
-              align-items: baseline;
-              gap: 4px;
-              font-size: 2rem;
-              font-weight: 800;
-              color: $text-primary;
-              line-height: 1;
-              letter-spacing: -0.02em;
-              white-space: nowrap; // цена не должна переноситься
-
-              .icon {
-                font-size: 1.5rem;
-                font-weight: 700;
-                color: $main-color;
-              }
-            }
-          }
-
-          .pricing-button {
-            width: 100%;
-            padding: 12px 16px;
-            background: $main-color;
-            color: #fff;
-            border: none;
-            border-radius: $radius-md;
-            font-size: 0.9375rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            white-space: nowrap;
-
-            &:hover {
-              background: $main-color-dark;
-              transform: translateY(-2px);
-              box-shadow: 0 8px 20px rgba(70, 75, 255, 0.3);
-            }
-
-            &:active {
-              transform: translateY(0);
-            }
-
-            &:focus-visible {
-              outline: 3px solid rgba(70, 75, 255, 0.4);
-              outline-offset: 2px;
-            }
-          }
-        }
-      }
-    }
-
-    @media (max-width: 640px) {
-      padding: 0 16px;
-    }
-  }
-
-  // ============================================
-  // PROGRAM DETAILS
-  // ============================================
-  .program-details {
-    max-width: 1200px;
-    margin: 0 auto 80px;
-    padding: 0 24px;
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-      margin-bottom: 60px;
-
-      @media (max-width: 640px) {
-        gap: 16px;
-        margin-bottom: 40px;
-      }
-
-      .detail-card {
-        background-color: $card-bg;
-        border-radius: $radius-lg;
-        padding: 32px 24px;
-        text-align: center;
-        box-shadow: $shadow-md;
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
-        animation: fadeInUp 0.5s ease-out backwards;
-
-        &:hover {
-          transform: translateY(-8px);
-          box-shadow: $shadow-lg;
-        }
-
-        .detail-icon {
-          font-size: 2.5rem;
-          margin-bottom: 20px;
-        }
-
-        h3 {
-          font-size: 1.25rem;
-          font-weight: 700;
-          margin: 0 0 12px;
-        }
-
-        p {
-          color: $text-secondary;
-          font-size: 0.95rem;
-          line-height: 1.6;
-          margin: 0;
-        }
-      }
-    }
-  }
-
-  // ============================================
-  // FINAL CTA
-  // ============================================
-  .final-cta {
-    background: linear-gradient(135deg, #1e40af, #2563eb);
-    border-radius: $radius-xl;
-    padding: 48px;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-    position: relative;
     overflow: hidden;
-    box-shadow: $shadow-lg;
+    border-radius: $radius-xl;
 
-    @media (max-width: 768px) {
-      flex-direction: column;
-      text-align: center;
-      padding: 32px 24px;
+    .card-header-modern {
+      padding: var(--card-padding);
+      background: linear-gradient(135deg, #fff, #f7f8ff);
+      border-bottom: 1px solid $border-color;
     }
 
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.12),
-        transparent
-      );
-      background-size: 200% 100%;
-      animation: shimmer 3s infinite;
-      pointer-events: none;
+    .gm-header-content {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 24px);
     }
 
-    .cta-content {
-      position: relative;
-      z-index: 1;
+    .gm-avatar-container {
+      flex-shrink: 0;
+    }
 
-      h3 {
-        font-size: 2rem;
-        font-weight: 800;
-        margin: 0 0 16px;
+    .gm-avatar {
+      display: grid;
+      place-items: center;
+      width: clamp(64px, 10vw, 88px);
+      aspect-ratio: 1;
+      border: 4px solid #fff;
+      border-radius: 50%;
+      box-shadow: $shadow;
+      color: #fff;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+    }
 
-        @media (max-width: 768px) {
-          font-size: 1.5rem;
-        }
+    .gm-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gm-name {
+      margin-bottom: 8px;
+      font-size: clamp(1.25rem, 3vw, 1.625rem);
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .gm-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: $main-color-light;
+      color: var(--card-color);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .gm-title {
+      margin-top: 6px;
+      font-size: 0.875rem;
+    }
+
+    .card-body-modern {
+      padding: var(--card-padding);
+    }
+
+    .lecture-main-title {
+      margin-bottom: 16px;
+      color: var(--card-color);
+      font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .gm-description-modern {
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .teaching-style {
+      padding: 16px 20px;
+      background: #f6f7ff;
+      border-left: 3px solid var(--card-color);
+      border-radius: 0 $radius-md $radius-md 0;
+
+      h4 {
+        margin-bottom: 6px;
+        font-size: 1rem;
+        font-weight: 700;
       }
 
       p {
-        font-size: 1.125rem;
-        opacity: 0.9;
-        margin: 0 0 24px;
-        max-width: 500px;
+        font-size: 0.9375rem;
+      }
+    }
+
+    .card-decoration-modern {
+      display: none;
+    }
+  }
+
+  // Темы лекции
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 20px);
+  }
+
+  .detail-card {
+    padding: clamp(18px, 3vw, 26px);
+
+    .detail-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      background: $main-color-light;
+      border-radius: $radius-md;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 0.875rem;
+    }
+  }
+
+  // Тарифы
+
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 24px);
+  }
+
+  .pricing-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-align: center;
+    border-radius: $radius-xl;
+
+    &:last-child {
+      border-color: rgba($main-color, 0.45);
+
+      .pricing-card-header {
+        background: $main-color-light;
       }
 
-      .cta-button-modern {
-        background-color: #fff;
-        color: $main-color;
-        border: none;
-        padding: 16px 32px;
-        border-radius: $radius-md;
+      .pricing-button {
+        background: $main-color;
+        color: #fff;
+      }
+    }
+  }
+
+  .pricing-card-header {
+    flex: 1;
+    padding: var(--card-padding);
+    background: #fafbfe;
+    border-bottom: 1px solid $border-color;
+
+    .pricing-title {
+      margin-bottom: 10px;
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .pricing-description {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .pricing-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: var(--card-padding);
+  }
+
+  .price-value {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    .icon {
+      color: $main-color;
+      font-size: 0.65em;
+    }
+  }
+
+  .pricing-button {
+    width: 100%;
+    background: $main-color-light;
+    color: $main-color;
+  }
+
+  // Финальный CTA
+
+  .final-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(24px, 5vw, 48px);
+    background: linear-gradient(120deg, #3730a3, $main-color);
+    border-radius: $radius-xl;
+    box-shadow: $shadow;
+    color: #fff;
+
+    .cta-content {
+      flex: 1;
+      min-width: 0;
+
+      h3 {
+        margin-bottom: 12px;
+        font-size: clamp(1.5rem, 3.5vw, 2.125rem);
         font-weight: 700;
-        font-size: 1.125rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: $shadow-md;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
 
-        &:hover {
-          transform: translateY(-3px);
-          box-shadow: $shadow-lg;
-        }
+      p {
+        max-width: 540px;
+        margin-bottom: 24px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+    }
 
-        &:focus-visible {
-          outline: 3px solid rgba(255, 255, 255, 0.6);
-          outline-offset: 2px;
-        }
+    .cta-button-modern {
+      background: #fff;
+      color: $main-color-dark;
+
+      &:focus-visible {
+        outline-color: #fff;
       }
     }
 
     .cta-decoration {
-      position: relative;
-      z-index: 1;
+      flex-shrink: 0;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: clamp(5rem, 12vw, 9rem);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+  }
 
-      .chess-icon {
-        font-size: 6rem;
-        opacity: 0.2;
-        animation: pulse 3s infinite;
-        display: block;
-        line-height: 1;
+  // Hover
 
-        @media (max-width: 768px) {
-          font-size: 4rem;
-        }
+  @media (hover: hover) and (pointer: fine) {
+    .pricing-button:hover {
+      background: #e1e4ff;
+    }
+
+    .pricing-card:last-child .pricing-button:hover {
+      background: $main-color-dark;
+    }
+
+    .cta-button-modern:hover {
+      background: $main-color-light;
+    }
+  }
+
+  // Планшеты
+
+  @media (max-width: $tablet) {
+    .details-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  // Мобильные устройства
+
+  @media (max-width: $mobile) {
+    .details-grid,
+    .pricing-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detail-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 6px 14px;
+
+      .detail-icon {
+        grid-row: 1 / 3;
+        width: 44px;
+        height: 44px;
+        margin: 0;
+      }
+
+      h3 {
+        margin: 0;
+      }
+
+      h3,
+      p {
+        grid-column: 2;
+      }
+    }
+
+    .pricing-cards {
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .final-cta {
+      display: block;
+      text-align: center;
+
+      .cta-content p {
+        margin-inline: auto;
+      }
+
+      .cta-button-modern {
+        width: 100%;
+      }
+
+      .cta-decoration {
+        display: none;
       }
     }
   }
 
-  // Мобильные отступы для секций
-  @media (max-width: 640px) {
-    .section-header,
-    .grandmasters-grid,
-    .pricing-section,
-    .program-details {
-      padding-left: 16px;
-      padding-right: 16px;
+  @media (max-width: 360px) {
+    .gm-card {
+      .gm-header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pricing-button,
+    .cta-button-modern {
+      transition: none;
     }
   }
 }
 
-// ============================================
-// DRAWER (вне корневого селектора)
-// ============================================
+// Payment Drawer
+
 .new-price-page__drawer {
   .ant-drawer-body {
-    padding: 12px 60px;
-
-    @media screen and (max-width: 700px) {
-      padding: 0 15px 30px;
-    }
+    min-width: 0;
+    padding: 16px clamp(20px, 4vw, 48px) 32px;
+    overscroll-behavior: contain;
   }
-}
 
-// ============================================
-// УВАЖЕНИЕ К prefers-reduced-motion
-// ============================================
-@media (prefers-reduced-motion: reduce) {
-  .holidays-page-modern {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+  @media (max-width: 700px) {
+    .ant-drawer-body {
+      padding: 8px 16px max(24px, env(safe-area-inset-bottom));
     }
   }
 }

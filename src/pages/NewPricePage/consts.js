@@ -285,14 +285,14 @@ export const holiday_prices = {
   id: 1,
   itemPrices: [
     {
-      id: 1,
+      id: 2,
       description: "Одна лекция",
       descriptionNumber: 1,
       price: "1 200",
       price_rub: 1200,
     },
     {
-      id: 2,
+      id: 1,
       description: "Видеозапись",
       descriptionNumber: 2,
       price: "1 000",
